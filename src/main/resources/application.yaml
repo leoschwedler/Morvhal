@@ -2,7 +2,7 @@ spring:
   application:
     name: Morvhal
 
-  # Lê o arquivo .env da raiz do projeto (o Spring não faz isso sozinho)
+  # LÃª o arquivo .env da raiz do projeto (o Spring nÃ£o faz isso sozinho)
   config:
     import: optional:file:.env[.properties]
 
@@ -13,7 +13,7 @@ spring:
 
   jpa:
     hibernate:
-      # Quem cria as tabelas é o Flyway; o Hibernate só confere se as entidades batem
+      # Quem cria as tabelas Ã© o Flyway; o Hibernate sÃ³ confere se as entidades batem
       ddl-auto: validate
     open-in-view: false
     show-sql: true
@@ -24,3 +24,9 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+# Configuracao do JWT (chave e expiracao vem do .env)
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    # Tempo de vida do token em milissegundos (padrao: 1 hora)
+    expiration: ${JWT_EXPIRATION:3600000}
